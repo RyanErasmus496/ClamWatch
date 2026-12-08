@@ -1,0 +1,23 @@
+; /etc/clamwatch.ini  -- keep this root-only: chmod 600
+; Contains passwords, so do not share or commit it.
+
+[email]
+host = smtp.gmail.com
+port = 587
+user = you@gmail.com
+; Gmail: use an App Password (needs 2-step verification), not your normal password
+password = your-16-char-app-password
+from = you@gmail.com
+to = you@gmail.com
+
+[ntfy]
+; set to true once you've picked a topic and subscribed in the ntfy phone app
+enabled = false
+server = https://ntfy.sh
+; On the public ntfy.sh server, anyone who knows the topic name can read it and
+; post to it. Make it long and random, e.g. clamwatch-k3v9x2m7qp4w8z
+topic = clamwatch-CHANGE-ME
+; optional: only needed if you use a protected topic or your own server with auth
+token =
+; also notify if the scan fails or doesn't finish (default: infection only)
+notify_on_failure = false
