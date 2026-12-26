@@ -54,7 +54,7 @@ def parse_log(path):
 
 
 def classify(r):
-    """INFECTED / FAILED / CLEAN, using the log plus systemd's exit info."""
+    """INFECTED / FAILED / COMPLETED_WITH_ERRORS / CLEAN."""
     exit_status = os.environ.get("EXIT_STATUS", "")      # set by systemd
     service_result = os.environ.get("SERVICE_RESULT", "success")
     infected = max(r["infected"], len(r["found"]))
@@ -63,8 +63,10 @@ def classify(r):
         return "INFECTED"
     if (not r["readable"] or not r["summary"]
             or service_result not in ("success", "exit-code")
-            or exit_status not in ("", "0")):
+            or exit_status not in ("", "0", "2")):
         return "FAILED"
+    if exit_status == "2" or r["errors"]:
+        return "COMPLETED_WITH_ERRORS"
     return "CLEAN"
 
 
